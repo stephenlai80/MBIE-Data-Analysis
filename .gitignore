@@ -1,0 +1,34 @@
+# ---- R session files (personal, recreated automatically) ----
+.Rhistory
+.RData
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+
+# ---- Secrets: never commit these ----
+.Renviron
+.env
+
+# ---- renv package library (only if you use renv; renv.lock IS committed) ----
+renv/library/
+renv/staging/
+
+# ---- Quarto render cache (recreated on every render) ----
+/.quarto/
+*_cache/
+
+# ---- Raw data: keep source downloads off GitHub ----
+# Put original downloads in data/raw/ and list where they came from in the README.
+data/raw/
+
+# Uncomment to keep ALL data files off GitHub, wherever they are:
+# *.csv
+# *.xlsx
+# *.xls
+# *.rds
+
+# ---- Office and system clutter ----
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
