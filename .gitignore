@@ -1,0 +1,34 @@
+# ---- R session files (personal, recreated automatically) ----
+.Rhistory
+.RData
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+
+# ---- Secrets: never commit these ----
+.Renviron
+.env
+
+# ---- renv package library (only if you use renv; renv.lock IS committed) ----
+renv/library/
+renv/staging/
+
+# ---- Quarto ----
+# .quarto/ is Quarto's working cache: session temp files, search index, render state.
+# It is rebuilt on every render and differs on every computer, so it stays off GitHub.
+/.quarto/
+*_cache/
+# These ARE committed, on purpose:
+#   _freeze/  stored chart results (freeze: auto), so the site renders without rerunning R
+#   docs/     the rendered website, ready for GitHub Pages
+
+# ---- Data ----
+# data/ holds the public MBIE / Immigration NZ CSVs (about 58 MB) and is committed.
+# If you ever add data that is private or over 100 MB, list it here, for example:
+# data/private/
+
+# ---- Office and system clutter ----
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
