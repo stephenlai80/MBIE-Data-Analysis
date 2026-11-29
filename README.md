@@ -1,46 +1,50 @@
-# MBIE Data Analysis
+# Hands Wanted
 
-<!-- One or two sentences: what question does this analysis answer, and for whom? -->
-_To fill in: what this analysis shows and why._
+Ten years of New Zealand work visa decisions, told through the occupations behind them.
 
-Built in **R**, with the report written in **Quarto**.
+A data story built in **R** and published as a **Quarto** website. It has two pages:
 
-## Data sources
+- **The story** (`index.qmd`): decision volumes and decline rates, skill mix, occupations, nationality and world region, regions, job offers, labour market checks, and work vs residence decisions.
+- **Data & methods** (`methods.qmd`): what the source files contain, their limits, and how each chart was built.
 
-The analysis combines several datasets:
+## Data
 
-| Dataset | Published by | Link | Period covered | Notes |
-|---|---|---|---|---|
-| _Dataset name_ | MBIE | _URL_ | _e.g. 2015–2025_ | _e.g. quarterly, by region_ |
-| _Dataset name_ | _Publisher_ | _URL_ | | |
+Occupation series published by Immigration New Zealand, part of the Ministry of Business, Innovation and Employment (MBIE):
 
-## How the datasets are combined
+| Files | What they contain |
+|---|---|
+| `W3_Work_Occupations_*.csv` (6 files) | Work visa decisions by occupation, each file cut a different way: nationality, occupation group, skill level, labour market check, region, job offer |
+| `R4_Residence_Occupations_*.csv` (5 files) | Residence decisions by occupation, cut the same ways |
+| `Reference_Nationality_World_Region.csv` | Maps each nationality to a world region |
 
-<!-- The joins, keys and any cleaning that a reader needs to trust the numbers. -->
-_To fill in: which fields link the datasets (for example region and year), and any filtering, recoding or aggregation._
+Source: _add the MBIE / Immigration NZ download link here._
+
+Three things to know before reading any number (details in `methods.qmd`):
+
+1. **Counts are randomly rounded to base 3,** so each chart uses a single file, and totals differ slightly between files.
+2. **Most work visa records don't name an occupation, region or labour market check,** because open work visas aren't tied to a job. Occupation, skill and region charts cover employer-linked visas only.
+3. **These are decisions, not people in the country.**
 
 ## Project structure
 
 ```
-data/raw/        ← original downloads (not on GitHub; see Data sources)
-data/processed/  ← cleaned, combined data the report reads
-R/               ← scripts: import, clean, combine
-report.qmd       ← the Quarto report
+_quarto.yml        ← website settings (pages, theme, output folder)
+index.qmd          ← the story
+methods.qmd        ← data & methods
+styles.scss        ← custom styling
+R/prep.R           ← builds the small derived tables from the raw CSVs
+R/theme.R          ← shared ggplot2 theme, palette and helpers
+data/              ← raw MBIE CSVs
+data/derived/      ← small tables behind every chart (made by R/prep.R)
+_freeze/           ← stored chart results, so the site renders without rerunning R
+docs/              ← the rendered website (for GitHub Pages)
 ```
 
-_Adjust this to match the project's actual folders._
+## Reproduce it
 
-## How to run it
+Install the R packages: ggplot2, ggiraph, dplyr, tidyr, readr, scales, forcats, stringr and knitr. Then, from the project folder:
 
-1. Download each dataset in **Data sources** into `data/raw/`.
-2. Open the project in RStudio.
-3. Install the packages it uses: _list them here_ (or run `renv::restore()` if the project uses renv).
-4. Run the scripts in `R/` in order, or render the report directly:
-
-   ```
-   quarto render report.qmd
-   ```
-
-## Output
-
-_To fill in: what the rendered report contains, and where to find it (for example `report.html`)._
+```bash
+Rscript R/prep.R     # rebuilds data/derived/ from the raw CSVs
+quarto render        # rebuilds the site into docs/
+```

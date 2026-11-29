@@ -13,19 +13,19 @@
 renv/library/
 renv/staging/
 
-# ---- Quarto render cache (recreated on every render) ----
+# ---- Quarto ----
+# .quarto/ is Quarto's working cache: session temp files, search index, render state.
+# It is rebuilt on every render and differs on every computer, so it stays off GitHub.
 /.quarto/
 *_cache/
+# These ARE committed, on purpose:
+#   _freeze/  stored chart results (freeze: auto), so the site renders without rerunning R
+#   docs/     the rendered website, ready for GitHub Pages
 
-# ---- Raw data: keep source downloads off GitHub ----
-# Put original downloads in data/raw/ and list where they came from in the README.
-data/raw/
-
-# Uncomment to keep ALL data files off GitHub, wherever they are:
-# *.csv
-# *.xlsx
-# *.xls
-# *.rds
+# ---- Data ----
+# data/ holds the public MBIE / Immigration NZ CSVs (about 58 MB) and is committed.
+# If you ever add data that is private or over 100 MB, list it here, for example:
+# data/private/
 
 # ---- Office and system clutter ----
 ~$*
