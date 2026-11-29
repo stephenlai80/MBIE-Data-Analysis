@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - methods.qmd
+  resources:
+    - data/derived/*.csv
+    - .nojekyll
+
+website:
+  title: "Hands Wanted"
+  description: "Ten years of New Zealand work visa decisions, told through the occupations behind them."
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: The story
+      - href: methods.qmd
+        text: Data & methods
+  page-footer:
+    left: "Data: MBIE / Immigration New Zealand. Analysis built with R, ggplot2 and Quarto."
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    toc-location: right
+    toc-title: "In this story"
+    smooth-scroll: true
+    code-fold: true
+    code-summary: "Show the R code"
+    fig-align: center
+    link-external-newwindow: true
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: auto
+
+knitr:
+  opts_knit:
+    root.dir: "."

@@ -1,0 +1,114 @@
+[
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Data & methods",
+    "section": "",
+    "text": "The story uses the occupation series that Immigration New Zealand (part of the Ministry of Business, Innovation and Employment, MBIE) publishes:\n\nW3: work visa decisions by occupation. Six files cover the same decisions, each cut a different way: by nationality and ANZSCO code, by occupation group, by skill level, by labour market check, by region, and by job offer.\nR4: residence decisions by occupation. Five files cut the same way.\nReference_Nationality_World_Region.csv maps each nationality to a world region. Every nationality in the files is mapped.\n\nEach row is a count of people for a calendar year, a decision type (approved or declined) and the file’s other dimensions. The raw files are in data/, and the small tables behind every chart are in data/derived/. Download links are at the end of this page."
+  },
+  {
+    "objectID": "methods.html#the-source-files",
+    "href": "methods.html#the-source-files",
+    "title": "Data & methods",
+    "section": "",
+    "text": "The story uses the occupation series that Immigration New Zealand (part of the Ministry of Business, Innovation and Employment, MBIE) publishes:\n\nW3: work visa decisions by occupation. Six files cover the same decisions, each cut a different way: by nationality and ANZSCO code, by occupation group, by skill level, by labour market check, by region, and by job offer.\nR4: residence decisions by occupation. Five files cut the same way.\nReference_Nationality_World_Region.csv maps each nationality to a world region. Every nationality in the files is mapped.\n\nEach row is a count of people for a calendar year, a decision type (approved or declined) and the file’s other dimensions. The raw files are in data/, and the small tables behind every chart are in data/derived/. Download links are at the end of this page."
+  },
+  {
+    "objectID": "methods.html#three-things-to-know-before-reading-any-number",
+    "href": "methods.html#three-things-to-know-before-reading-any-number",
+    "title": "Data & methods",
+    "section": "Three things to know before reading any number",
+    "text": "Three things to know before reading any number\n\n1. Counts are randomly rounded to base 3\nEvery count is a multiple of 3, a standard confidentiality treatment. Because each file is rounded independently, yearly totals differ slightly between files. Each chart therefore uses a single file, and the files never disagree by more than 0.2% on any year’s total.\n\n\n\nTotal work visa decisions per year in each W3 file (2016 and 2026 are part-years)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nfile\n2016\n2017\n2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n2026\n\n\n\n\nNationality and Occupation Code and Occupation\n119,580\n247,731\n253,194\n264,723\n160,191\n152,742\n208,254\n238,407\n201,057\n198,252\n161,202\n\n\nNationality and Occupation Major Group and Occupation Submajor Group\n119,619\n247,836\n253,104\n264,522\n160,221\n152,553\n208,245\n238,545\n201,123\n198,477\n161,202\n\n\nNationality and Occupation Skill Level and Occupation\n119,676\n247,833\n253,368\n264,501\n160,272\n152,850\n208,326\n238,785\n201,207\n198,270\n161,289\n\n\nOccupation and Nationality and Labour Market Check\n119,802\n247,770\n253,140\n264,378\n160,227\n152,556\n208,080\n238,695\n201,063\n198,465\n161,412\n\n\nOccupation and Nationality and Region\n119,793\n247,809\n253,029\n264,468\n160,005\n152,493\n208,365\n238,563\n201,366\n198,630\n161,421\n\n\nOccupation and Region and Received Job Offer\n119,832\n247,779\n253,212\n264,420\n160,083\n152,562\n208,533\n238,512\n201,087\n198,357\n161,391\n\n\n\n\n\n\n\n2. Most work visa records do not name an occupation, region or labour market check\nOpen work visas, such as working holiday, partner and post-study visas, are not tied to a job, so these fields are blank for most decisions. The occupation, skill-level and region charts in the story describe employer-linked visas only. The labour market check field also stops being filled in when the Accredited Employer Work Visa (AEWV) arrives in 2022.\n\n\n\n\n\n\n\n\n3. These are decisions, not people in the country\nA decision is counted in the year it was made. One person can have more than one decision in a year, for example a decline followed by an approval. These counts are not arrivals or stock estimates, and they cannot be compared directly with population or labour force figures."
+  },
+  {
+    "objectID": "methods.html#how-each-chart-was-built",
+    "href": "methods.html#how-each-chart-was-built",
+    "title": "Data & methods",
+    "section": "How each chart was built",
+    "text": "How each chart was built\n\n\n\n\n\n\n\n\nChart\nSource file\nFilter\n\n\n\n\nDecisions, decline rate\nW3 … Skill Level and Occupation\nall decisions\n\n\nSkill mix, occupations\nW3 … Skill Level and Occupation\napproved, occupation recorded\n\n\nNationality, world region\nW3 … Skill Level and Occupation, plus the reference file\nall decisions\n\n\nJob offer\nW3 … Region and Received Job Offer\nall decisions\n\n\nRegion\nW3 … Occupation and Nationality and Region\nregion known\n\n\nLabour market check\nW3 … Nationality and Labour Market Check\ncheck recorded\n\n\nWork vs residence\nW3 Skill Level file and R4 Major / Submajor Group file\nfull years 2017–2025\n\n\n\nThe decline rate is declined ÷ (approved + declined). Shares use the denominator named in each chart’s subtitle. Dates for the border closure, the AEWV and the April 2024 rule changes are external context added for the reader. The data does not test them as causes."
+  },
+  {
+    "objectID": "methods.html#reproduce-it",
+    "href": "methods.html#reproduce-it",
+    "title": "Data & methods",
+    "section": "Reproduce it",
+    "text": "Reproduce it\nRscript R/prep.R     # rebuilds data/derived/ from the raw CSVs (a few seconds)\nquarto render        # rebuilds the site into docs/\nThe R packages needed are ggplot2, ggiraph, dplyr, tidyr, readr, scales, forcats, stringr and knitr."
+  },
+  {
+    "objectID": "methods.html#download-the-chart-data",
+    "href": "methods.html#download-the-chart-data",
+    "title": "Data & methods",
+    "section": "Download the chart data",
+    "text": "Download the chart data\n\ncompleteness.csv\ncrossfile_totals.csv\njob_offer_by_year.csv\nlmc_by_year.csv\nnationality_by_year.csv\noccupation_by_year.csv\nregion_by_year.csv\nresidence_by_year.csv\nskill_mix.csv\nvolume.csv\nworld_region_by_year.csv"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Hands Wanted",
+    "section": "",
+    "text": "Every year, Immigration New Zealand decides on around two hundred thousand work visas. Read by occupation, those decisions show a country that closed its border, reopened it, and then, for one year, let in a wave of builder’s labourers, fast-food cooks and cleaners, before shutting that door again."
+  },
+  {
+    "objectID": "index.html#a-decade-of-work-visas-in-one-chart",
+    "href": "index.html#a-decade-of-work-visas-in-one-chart",
+    "title": "Hands Wanted",
+    "section": "1. A decade of work visas in one chart",
+    "text": "1. A decade of work visas in one chart\nWork visa decisions peaked at 264,501 in 2019. When the border closed in March 2020, they fell to 160,272 that year and bottomed out at 152,850 in 2021. Volumes recovered to 238,785 in 2023 and settled at about 198,000 in 2025. The first nine months of 2026 already account for 161,289.\n\n\n\n\n\n\nNearly all of these applications succeed. The decline rate peaked at 7.9% in 2017, fell to a low of 3.4% in 2022, and rose again to 5.7% in 2024."
+  },
+  {
+    "objectID": "index.html#the-2023-surge-was-built-on-lower-skilled-jobs",
+    "href": "index.html#the-2023-surge-was-built-on-lower-skilled-jobs",
+    "title": "Hands Wanted",
+    "section": "2. The 2023 surge was built on lower-skilled jobs",
+    "text": "2. The 2023 surge was built on lower-skilled jobs\nMost work visa records do not name an occupation. Open work visas, such as working holiday, partner and post-study visas, are not tied to a job, so occupation is “not recorded” for between 53% and 72% of decisions each year. The rest of this story is about the employer-linked visas that do name a job. The data notes explain the gap.\nThe Australian and New Zealand Standard Classification of Occupations (ANZSCO) gives every job a skill level from 1 (degree-level, such as engineers and nurses) to 5 (entry-level, such as labourers and kitchenhands). In 2019, levels 4 and 5 made up 36% of approved, occupation-named work visas. In 2023 they made up 53%, and skill level 5 alone grew from 14% to 29%. By 2025, level 4 and 5 roles were back to 31%.\n\n\n\n\n\n\n\nIn 2023, 29% of approved, occupation-named work visas went to entry-level (skill level 5) jobs, 2.1 times the 2019 share."
+  },
+  {
+    "objectID": "index.html#builders-labourers-from-768-to-9585-and-back-to-324",
+    "href": "index.html#builders-labourers-from-768-to-9585-and-back-to-324",
+    "title": "Hands Wanted",
+    "section": "3. Builder’s labourers: from 768 to 9,585 and back to 324",
+    "text": "3. Builder’s labourers: from 768 to 9,585 and back to 324\nApproved, occupation-named work visas rose by 12,648 between 2019 and 2023. Builder’s labourers alone added 8,817, or 70% of that net rise. The twelve occupations below grew the most, and all twelve shrank again by 2025. Truck drivers, fast-food cooks, kitchenhands, delivery drivers and commercial cleaners all rose and fell together.\n\n\n\n\n\n\nThis data cannot say why the surge happened, but the timing fits two known changes. The Accredited Employer Work Visa (AEWV) replaced the Essential Skills visa in mid-2022, and it allowed accredited employers to hire for lower-skilled roles once they passed a job check. In April 2024, the government tightened AEWV rules for lower-skilled roles. Demand also changed, especially in construction, and the counts alone cannot separate policy from the labour market. One nursing detail stands out: registered nurse (medical) approvals were 1,128 in 2023 and 48 in 2025. Some of that fall may reflect nurses moving to other visa pathways rather than fewer nurses arriving."
+  },
+  {
+    "objectID": "index.html#who-comes-india-leads-and-the-mix-keeps-shifting",
+    "href": "index.html#who-comes-india-leads-and-the-mix-keeps-shifting",
+    "title": "Hands Wanted",
+    "section": "4. Who comes: India leads, and the mix keeps shifting",
+    "text": "4. Who comes: India leads, and the mix keeps shifting\nIndia has been the largest nationality in every year shown. Its share of decisions was 17.0% in 2019 and peaked at 22.3% in 2021, while the border was closed and the system mostly processed people already in New Zealand. The United Kingdom’s share fell by close to half, from 10.3% in 2017 to 6.0% in 2025.\n\n\n\n\n\n\nThe pandemic years also show the Pacific. In 2021, Vanuatu (10,032 decisions) and Samoa (7,827) entered the top six nationalities, and Pacific Islands nationalities made up 18.8% of all work visa decisions, up from 8.4% in 2019. That pattern is consistent with seasonal horticulture and viticulture workers continuing to arrive under border exceptions when most other travel had stopped.\nDecline rates differ by world region, but they moved in the same direction. Every region shown below had a lower decline rate in 2025 than in 2019. The Middle East & North Africa, for example, fell from 14.9% to 7.0%. In between, 2024 was a harder year: Southern & Central Asia reached 9.0% declined, up from 5.7% in 2023."
+  },
+  {
+    "objectID": "index.html#who-already-had-a-job",
+    "href": "index.html#who-already-had-a-job",
+    "title": "Hands Wanted",
+    "section": "5. Who already had a job",
+    "text": "5. Who already had a job\nA visa decision can involve a job offer or not. With the border closed in 2021, 86% of decisions involved a job offer, up from 64% in 2019. When the border reopened in 2022, working holidaymakers and other open-visa arrivals returned, and the share dropped to 54%. It was 67% in 2025."
+  },
+  {
+    "objectID": "index.html#where-they-work-aucklands-pull-peaked-with-the-surge",
+    "href": "index.html#where-they-work-aucklands-pull-peaked-with-the-surge",
+    "title": "Hands Wanted",
+    "section": "6. Where they work: Auckland’s pull peaked with the surge",
+    "text": "6. Where they work: Auckland’s pull peaked with the surge\nRegion is known for only 29% of decisions, mostly the employer-linked ones. Among those, Auckland’s share rose from 43.8% in 2019 to 50.3% in 2023, then fell back to 43.0% in 2025. The lower-skilled surge was concentrated in the biggest city. Canterbury (13.2% → 9.2% → 12.0%) and Otago (11.1% → 6.2% → 8.6%) lost share in 2023 and have won part of it back."
+  },
+  {
+    "objectID": "index.html#when-the-rules-change-the-data-changes-too",
+    "href": "index.html#when-the-rules-change-the-data-changes-too",
+    "title": "Hands Wanted",
+    "section": "7. When the rules change, the data changes too",
+    "text": "7. When the rules change, the data changes too\nBefore 2022, decisions on the main employer-sponsored visa (Essential Skills) recorded how the employer showed that no suitable New Zealander was available. The employer either made a case or the job was on a skill shortage list. In 2019, employers made a case in 49,026 decisions. In 2023 the figure was 3,768. That collapse is not evidence of a fall in hiring, because 165,504 decisions involved a job offer that same year. Under the AEWV, the labour market test moved into the employer’s job check, which this field does not appear to capture. Treating this field as a measure of demand would be badly wrong."
+  },
+  {
+    "objectID": "index.html#work-visas-and-residence-decisions-are-on-different-scales",
+    "href": "index.html#work-visas-and-residence-decisions-are-on-different-scales",
+    "title": "Hands Wanted",
+    "section": "8. Work visas and residence decisions are on different scales",
+    "text": "8. Work visas and residence decisions are on different scales\nThe occupation-based residence decisions in the companion R4 files moved very differently. They fell from 13,569 in 2017 to 369 in 2025, while work visa decisions in 2025 were still at 80% of their 2017 level. The R4 files do not say which residence categories they cover, so read this as a narrowing of this residence pathway rather than of all residence approvals."
+  },
+  {
+    "objectID": "index.html#what-the-data-says-and-what-it-doesnt",
+    "href": "index.html#what-the-data-says-and-what-it-doesnt",
+    "title": "Hands Wanted",
+    "section": "What the data says, and what it doesn’t",
+    "text": "What the data says, and what it doesn’t\n\nObserved. Work visa decisions fell 42% from the 2019 peak to the 2021 low, recovered in 2023 and have eased since. In every year, fewer than one in ten decisions was a decline.\nObserved. In 2023, approved employer-linked visas shifted sharply towards entry-level jobs, led by builder’s labourers. By 2025 most of that surge had reversed.\nObserved. Auckland’s share peaked with the surge. India stayed the largest nationality throughout, and the UK’s share fell by close to half.\nNot shown. These counts are not people in the country, residents or arrivals. They are decisions, and one person can have more than one in a year. The data cannot tell policy effects apart from labour demand. Policy dates here are context, not tested causes.\n\nRead the data notes for the rounding, the missing occupation and region fields, and how each chart was built."
+  }
+]
