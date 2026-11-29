@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Data &amp; methods – Hands Wanted</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1f6c58bb7faf49b8a89436d7cf0532b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<link href="site_libs/ggiraphjs-0.9.2/girafe.css" rel="stylesheet">
+
+<script src="site_libs/ggiraphjs-0.9.2/girafe.js"></script>
+
+<script src="site_libs/girafe-binding-0.9.2/girafe.js"></script>
+
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Hands Wanted</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">The story</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./methods.html" aria-current="page"> 
+<span class="menu-text">Data &amp; methods</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In this story</h2>
+   
+  <ul>
+  <li><a href="#the-source-files" id="toc-the-source-files" class="nav-link active" data-scroll-target="#the-source-files">The source files</a></li>
+  <li><a href="#three-things-to-know-before-reading-any-number" id="toc-three-things-to-know-before-reading-any-number" class="nav-link" data-scroll-target="#three-things-to-know-before-reading-any-number">Three things to know before reading any number</a>
+  <ul class="collapse">
+  <li><a href="#counts-are-randomly-rounded-to-base-3" id="toc-counts-are-randomly-rounded-to-base-3" class="nav-link" data-scroll-target="#counts-are-randomly-rounded-to-base-3">1. Counts are randomly rounded to base 3</a></li>
+  <li><a href="#most-work-visa-records-do-not-name-an-occupation-region-or-labour-market-check" id="toc-most-work-visa-records-do-not-name-an-occupation-region-or-labour-market-check" class="nav-link" data-scroll-target="#most-work-visa-records-do-not-name-an-occupation-region-or-labour-market-check">2. Most work visa records do not name an occupation, region or labour market check</a></li>
+  <li><a href="#these-are-decisions-not-people-in-the-country" id="toc-these-are-decisions-not-people-in-the-country" class="nav-link" data-scroll-target="#these-are-decisions-not-people-in-the-country">3. These are decisions, not people in the country</a></li>
+  </ul></li>
+  <li><a href="#how-each-chart-was-built" id="toc-how-each-chart-was-built" class="nav-link" data-scroll-target="#how-each-chart-was-built">How each chart was built</a></li>
+  <li><a href="#reproduce-it" id="toc-reproduce-it" class="nav-link" data-scroll-target="#reproduce-it">Reproduce it</a></li>
+  <li><a href="#download-the-chart-data" id="toc-download-the-chart-data" class="nav-link" data-scroll-target="#download-the-chart-data">Download the chart data</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data &amp; methods</h1>
+<p class="subtitle lead">What the files contain, what they leave out, and how each chart was built</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-source-files" class="level2">
+<h2 class="anchored" data-anchor-id="the-source-files">The source files</h2>
+<p>The story uses the occupation series that Immigration New Zealand (part of the Ministry of Business, Innovation and Employment, MBIE) publishes:</p>
+<ul>
+<li><strong>W3: work visa decisions by occupation.</strong> Six files cover the same decisions, each cut a different way: by nationality and ANZSCO code, by occupation group, by skill level, by labour market check, by region, and by job offer.</li>
+<li><strong>R4: residence decisions by occupation.</strong> Five files cut the same way.</li>
+<li><strong>Reference_Nationality_World_Region.csv</strong> maps each nationality to a world region. Every nationality in the files is mapped.</li>
+</ul>
+<p>Each row is a count of people for a calendar year, a decision type (approved or declined) and the file’s other dimensions. The raw files are in <code>data/</code>, and the small tables behind every chart are in <code>data/derived/</code>. Download links are at the end of this page.</p>
+</section>
+<section id="three-things-to-know-before-reading-any-number" class="level2">
+<h2 class="anchored" data-anchor-id="three-things-to-know-before-reading-any-number">Three things to know before reading any number</h2>
+<section id="counts-are-randomly-rounded-to-base-3" class="level3">
+<h3 class="anchored" data-anchor-id="counts-are-randomly-rounded-to-base-3">1. Counts are randomly rounded to base 3</h3>
+<p>Every count is a multiple of 3, a standard confidentiality treatment. Because each file is rounded independently, yearly totals differ slightly between files. Each chart therefore uses a single file, and the files never disagree by more than 0.2% on any year’s total.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Total work visa decisions per year in each W3 file (2016 and 2026 are part-years)</caption>
+<colgroup>
+<col style="width: 43%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">file</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">2017</th>
+<th style="text-align: right;">2018</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Nationality and Occupation Code and Occupation</td>
+<td style="text-align: right;">119,580</td>
+<td style="text-align: right;">247,731</td>
+<td style="text-align: right;">253,194</td>
+<td style="text-align: right;">264,723</td>
+<td style="text-align: right;">160,191</td>
+<td style="text-align: right;">152,742</td>
+<td style="text-align: right;">208,254</td>
+<td style="text-align: right;">238,407</td>
+<td style="text-align: right;">201,057</td>
+<td style="text-align: right;">198,252</td>
+<td style="text-align: right;">161,202</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nationality and Occupation Major Group and Occupation Submajor Group</td>
+<td style="text-align: right;">119,619</td>
+<td style="text-align: right;">247,836</td>
+<td style="text-align: right;">253,104</td>
+<td style="text-align: right;">264,522</td>
+<td style="text-align: right;">160,221</td>
+<td style="text-align: right;">152,553</td>
+<td style="text-align: right;">208,245</td>
+<td style="text-align: right;">238,545</td>
+<td style="text-align: right;">201,123</td>
+<td style="text-align: right;">198,477</td>
+<td style="text-align: right;">161,202</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nationality and Occupation Skill Level and Occupation</td>
+<td style="text-align: right;">119,676</td>
+<td style="text-align: right;">247,833</td>
+<td style="text-align: right;">253,368</td>
+<td style="text-align: right;">264,501</td>
+<td style="text-align: right;">160,272</td>
+<td style="text-align: right;">152,850</td>
+<td style="text-align: right;">208,326</td>
+<td style="text-align: right;">238,785</td>
+<td style="text-align: right;">201,207</td>
+<td style="text-align: right;">198,270</td>
+<td style="text-align: right;">161,289</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Occupation and Nationality and Labour Market Check</td>
+<td style="text-align: right;">119,802</td>
+<td style="text-align: right;">247,770</td>
+<td style="text-align: right;">253,140</td>
+<td style="text-align: right;">264,378</td>
+<td style="text-align: right;">160,227</td>
+<td style="text-align: right;">152,556</td>
+<td style="text-align: right;">208,080</td>
+<td style="text-align: right;">238,695</td>
+<td style="text-align: right;">201,063</td>
+<td style="text-align: right;">198,465</td>
+<td style="text-align: right;">161,412</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Occupation and Nationality and Region</td>
+<td style="text-align: right;">119,793</td>
+<td style="text-align: right;">247,809</td>
+<td style="text-align: right;">253,029</td>
+<td style="text-align: right;">264,468</td>
+<td style="text-align: right;">160,005</td>
+<td style="text-align: right;">152,493</td>
+<td style="text-align: right;">208,365</td>
+<td style="text-align: right;">238,563</td>
+<td style="text-align: right;">201,366</td>
+<td style="text-align: right;">198,630</td>
+<td style="text-align: right;">161,421</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Occupation and Region and Received Job Offer</td>
+<td style="text-align: right;">119,832</td>
+<td style="text-align: right;">247,779</td>
+<td style="text-align: right;">253,212</td>
+<td style="text-align: right;">264,420</td>
+<td style="text-align: right;">160,083</td>
+<td style="text-align: right;">152,562</td>
+<td style="text-align: right;">208,533</td>
+<td style="text-align: right;">238,512</td>
+<td style="text-align: right;">201,087</td>
+<td style="text-align: right;">198,357</td>
+<td style="text-align: right;">161,391</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="most-work-visa-records-do-not-name-an-occupation-region-or-labour-market-check" class="level3">
+<h3 class="anchored" data-anchor-id="most-work-visa-records-do-not-name-an-occupation-region-or-labour-market-check">2. Most work visa records do not name an occupation, region or labour market check</h3>
+<p>Open work visas, such as working holiday, partner and post-study visas, are not tied to a job, so these fields are blank for most decisions. The occupation, skill-level and region charts in the story describe <strong>employer-linked visas only</strong>. The labour market check field also stops being filled in when the Accredited Employer Work Visa (AEWV) arrives in 2022.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="girafe html-widget html-fill-item" id="htmlwidget-72525f30a1e3066c6499" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-72525f30a1e3066c6499">{"x":{"html":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='ggiraph-svg' role='graphics-document' id='svg_6782869d78f017cb' viewBox='0 0 576 302.4'>\n <defs id='svg_6782869d78f017cb_defs'>\n  <clipPath id='svg_6782869d78f017cb_c1'>\n   <rect x='0' y='0' width='576' height='302.4'/>\n  <\/clipPath>\n  <clipPath id='svg_6782869d78f017cb_c2'>\n   <rect x='55.51' y='91.77' width='508.53' height='167.97'/>\n  <\/clipPath>\n <\/defs>\n <g id='svg_6782869d78f017cb_rootg' class='ggiraph-svg-rootg'>\n  <g clip-path='url(#svg_6782869d78f017cb_c1)'>\n   <rect x='0' y='0' width='576' height='302.4' fill='#FFFFFF' fill-opacity='1' stroke='#FFFFFF' stroke-opacity='1' stroke-width='0.75' stroke-linejoin='round' stroke-linecap='round' class='ggiraph-svg-bg'/>\n   <rect x='0' y='0' width='576' height='302.4' fill='#FFFFFF' fill-opacity='1' stroke='none'/>\n  <\/g>\n  <g clip-path='url(#svg_6782869d78f017cb_c2)'>\n   <rect x='55.51' y='91.77' width='508.53' height='167.97' fill='#FFFFFF' fill-opacity='1' stroke='none'/>\n   <polyline points='55.51,252.10 564.04,252.10' fill='none' stroke='#E8E8E8' stroke-opacity='1' stroke-width='0.85' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='55.51,213.93 564.04,213.93' fill='none' stroke='#E8E8E8' stroke-opacity='1' stroke-width='0.85' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='55.51,175.75 564.04,175.75' fill='none' stroke='#E8E8E8' stroke-opacity='1' stroke-width='0.85' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='55.51,137.58 564.04,137.58' fill='none' stroke='#E8E8E8' stroke-opacity='1' stroke-width='0.85' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='55.51,99.40 564.04,99.40' fill='none' stroke='#E8E8E8' stroke-opacity='1' stroke-width='0.85' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='67.11,149.72 105.79,155.24 144.46,155.81 183.13,153.72 221.80,161.33 260.47,170.90 299.14,142.72 337.82,166.34 376.49,145.42 415.16,148.34 453.83,151.18' fill='none' stroke='#257DE0' stroke-opacity='1' stroke-width='1.92' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='67.11,136.52 105.79,139.54 144.46,142.99 183.13,145.08 221.80,148.79 260.47,164.51 299.14,132.83 337.82,153.20 376.49,137.32 415.16,141.43 453.83,144.89' fill='none' stroke='#F47230' stroke-opacity='1' stroke-width='1.92' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='67.11,127.27 105.79,130.36 144.46,134.18 183.13,137.08 221.80,138.31 260.47,135.84 299.14,106.69 337.82,103.80 376.49,104.12 415.16,105.63 453.83,105.81' fill='none' stroke='#00B894' stroke-opacity='1' stroke-width='1.92' stroke-linejoin='round' stroke-linecap='butt'/>\n   <circle id='svg_6782869d78f017cb_e1' cx='67.11' cy='149.72' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2016 (Jul-Dec)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;67.0% not recorded&amp;lt;br&amp;gt;80,238 of 119,676 decisions' data-id='Occupation 2016'/>\n   <circle id='svg_6782869d78f017cb_e2' cx='105.79' cy='155.24' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2017&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;63.4% not recorded&amp;lt;br&amp;gt;157,212 of 247,833 decisions' data-id='Occupation 2017'/>\n   <circle id='svg_6782869d78f017cb_e3' cx='144.46' cy='155.81' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2018&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;63.1% not recorded&amp;lt;br&amp;gt;159,783 of 253,368 decisions' data-id='Occupation 2018'/>\n   <circle id='svg_6782869d78f017cb_e4' cx='183.13' cy='153.72' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2019&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;64.4% not recorded&amp;lt;br&amp;gt;170,421 of 264,501 decisions' data-id='Occupation 2019'/>\n   <circle id='svg_6782869d78f017cb_e5' cx='221.8' cy='161.33' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2020&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;59.4% not recorded&amp;lt;br&amp;gt;95,277 of 160,272 decisions' data-id='Occupation 2020'/>\n   <circle id='svg_6782869d78f017cb_e6' cx='260.47' cy='170.9' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2021&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;53.2% not recorded&amp;lt;br&amp;gt;81,282 of 152,850 decisions' data-id='Occupation 2021'/>\n   <circle id='svg_6782869d78f017cb_e7' cx='299.14' cy='142.72' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2022&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;71.6% not recorded&amp;lt;br&amp;gt;149,226 of 208,326 decisions' data-id='Occupation 2022'/>\n   <circle id='svg_6782869d78f017cb_e8' cx='337.82' cy='166.34' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2023&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;56.2% not recorded&amp;lt;br&amp;gt;134,112 of 238,785 decisions' data-id='Occupation 2023'/>\n   <circle id='svg_6782869d78f017cb_e9' cx='376.49' cy='145.42' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2024&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;69.9% not recorded&amp;lt;br&amp;gt;140,568 of 201,207 decisions' data-id='Occupation 2024'/>\n   <circle id='svg_6782869d78f017cb_e10' cx='415.16' cy='148.34' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2025&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;68.0% not recorded&amp;lt;br&amp;gt;134,730 of 198,270 decisions' data-id='Occupation 2025'/>\n   <circle id='svg_6782869d78f017cb_e11' cx='453.83' cy='151.18' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Occupation · 2026 (Jan-Sep)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;66.1% not recorded&amp;lt;br&amp;gt;106,596 of 161,289 decisions' data-id='Occupation 2026'/>\n   <circle id='svg_6782869d78f017cb_e12' cx='67.11' cy='136.52' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2016 (Jul-Dec)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;75.7% not recorded&amp;lt;br&amp;gt;90,678 of 119,793 decisions' data-id='Region 2016'/>\n   <circle id='svg_6782869d78f017cb_e13' cx='105.79' cy='139.54' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2017&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;73.7% not recorded&amp;lt;br&amp;gt;182,679 of 247,809 decisions' data-id='Region 2017'/>\n   <circle id='svg_6782869d78f017cb_e14' cx='144.46' cy='142.99' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2018&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;71.5% not recorded&amp;lt;br&amp;gt;180,810 of 253,029 decisions' data-id='Region 2018'/>\n   <circle id='svg_6782869d78f017cb_e15' cx='183.13' cy='145.08' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2019&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;70.1% not recorded&amp;lt;br&amp;gt;185,361 of 264,468 decisions' data-id='Region 2019'/>\n   <circle id='svg_6782869d78f017cb_e16' cx='221.8' cy='148.79' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2020&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;67.7% not recorded&amp;lt;br&amp;gt;108,252 of 160,005 decisions' data-id='Region 2020'/>\n   <circle id='svg_6782869d78f017cb_e17' cx='260.47' cy='164.51' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2021&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;57.4% not recorded&amp;lt;br&amp;gt;87,474 of 152,493 decisions' data-id='Region 2021'/>\n   <circle id='svg_6782869d78f017cb_e18' cx='299.14' cy='132.83' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2022&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;78.1% not recorded&amp;lt;br&amp;gt;162,756 of 208,365 decisions' data-id='Region 2022'/>\n   <circle id='svg_6782869d78f017cb_e19' cx='337.82' cy='153.2' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2023&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;64.8% not recorded&amp;lt;br&amp;gt;154,515 of 238,563 decisions' data-id='Region 2023'/>\n   <circle id='svg_6782869d78f017cb_e20' cx='376.49' cy='137.32' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2024&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;75.2% not recorded&amp;lt;br&amp;gt;151,362 of 201,366 decisions' data-id='Region 2024'/>\n   <circle id='svg_6782869d78f017cb_e21' cx='415.16' cy='141.43' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2025&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;72.5% not recorded&amp;lt;br&amp;gt;143,964 of 198,630 decisions' data-id='Region 2025'/>\n   <circle id='svg_6782869d78f017cb_e22' cx='453.83' cy='144.89' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Region · 2026 (Jan-Sep)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;70.2% not recorded&amp;lt;br&amp;gt;113,337 of 161,421 decisions' data-id='Region 2026'/>\n   <circle id='svg_6782869d78f017cb_e23' cx='67.11' cy='127.27' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2016 (Jul-Dec)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;81.7% not recorded&amp;lt;br&amp;gt;97,938 of 119,802 decisions' data-id='Labour market check 2016'/>\n   <circle id='svg_6782869d78f017cb_e24' cx='105.79' cy='130.36' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2017&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;79.7% not recorded&amp;lt;br&amp;gt;197,547 of 247,770 decisions' data-id='Labour market check 2017'/>\n   <circle id='svg_6782869d78f017cb_e25' cx='144.46' cy='134.18' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2018&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;77.2% not recorded&amp;lt;br&amp;gt;195,483 of 253,140 decisions' data-id='Labour market check 2018'/>\n   <circle id='svg_6782869d78f017cb_e26' cx='183.13' cy='137.08' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2019&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;75.3% not recorded&amp;lt;br&amp;gt;199,143 of 264,378 decisions' data-id='Labour market check 2019'/>\n   <circle id='svg_6782869d78f017cb_e27' cx='221.8' cy='138.31' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2020&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;74.5% not recorded&amp;lt;br&amp;gt;119,403 of 160,227 decisions' data-id='Labour market check 2020'/>\n   <circle id='svg_6782869d78f017cb_e28' cx='260.47' cy='135.84' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2021&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;76.1% not recorded&amp;lt;br&amp;gt;116,157 of 152,556 decisions' data-id='Labour market check 2021'/>\n   <circle id='svg_6782869d78f017cb_e29' cx='299.14' cy='106.69' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2022&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;95.2% not recorded&amp;lt;br&amp;gt;198,150 of 208,080 decisions' data-id='Labour market check 2022'/>\n   <circle id='svg_6782869d78f017cb_e30' cx='337.82' cy='103.8' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2023&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;97.1% not recorded&amp;lt;br&amp;gt;231,825 of 238,695 decisions' data-id='Labour market check 2023'/>\n   <circle id='svg_6782869d78f017cb_e31' cx='376.49' cy='104.12' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2024&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;96.9% not recorded&amp;lt;br&amp;gt;194,847 of 201,063 decisions' data-id='Labour market check 2024'/>\n   <circle id='svg_6782869d78f017cb_e32' cx='415.16' cy='105.63' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2025&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;95.9% not recorded&amp;lt;br&amp;gt;190,365 of 198,465 decisions' data-id='Labour market check 2025'/>\n   <circle id='svg_6782869d78f017cb_e33' cx='453.83' cy='105.81' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round' title='&amp;lt;b&amp;gt;Labour market check · 2026 (Jan-Sep)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;95.8% not recorded&amp;lt;br&amp;gt;154,641 of 161,412 decisions' data-id='Labour market check 2026'/>\n   <text x='463.5' y='159.99' font-size='7.26pt' font-family='Arial' fill='#191919' fill-opacity='1'>Occupation<\/text>\n   <text x='463.5' y='143.01' font-size='7.26pt' font-family='Arial' fill='#191919' fill-opacity='1'>Region<\/text>\n   <text x='463.5' y='109.27' font-size='7.26pt' font-family='Arial' fill='#191919' fill-opacity='1'>Labour market check<\/text>\n  <\/g>\n  <g clip-path='url(#svg_6782869d78f017cb_c1)'>\n   <text x='33.72' y='256.06' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>0%<\/text>\n   <text x='27.58' y='217.88' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>25%<\/text>\n   <text x='27.58' y='179.71' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>50%<\/text>\n   <text x='27.58' y='141.53' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>75%<\/text>\n   <text x='21.44' y='103.36' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>100%<\/text>\n   <text x='54.83' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2016<\/text>\n   <text x='93.5' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2017<\/text>\n   <text x='132.17' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2018<\/text>\n   <text x='170.85' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2019<\/text>\n   <text x='209.52' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2020<\/text>\n   <text x='248.19' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2021<\/text>\n   <text x='286.86' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2022<\/text>\n   <text x='325.53' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2023<\/text>\n   <text x='364.2' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2024<\/text>\n   <text x='402.88' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2025<\/text>\n   <text x='441.55' y='273.47' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>2026<\/text>\n   <text transform='translate(15.88,221.18) rotate(-90.00)' font-size='8.29pt' font-family='Arial' fill='#666666' fill-opacity='1'>Share of decisions<\/text>\n   <line x1='63.72' y1='63.7' x2='77.54' y2='63.7' stroke='#257DE0' stroke-opacity='1' stroke-width='1.92' stroke-linejoin='round' stroke-linecap='butt'/>\n   <circle cx='70.63' cy='63.7' r='2.39pt' fill='#257DE0' fill-opacity='1' stroke='#257DE0' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round'/>\n   <line x1='149.81' y1='63.7' x2='163.64' y2='63.7' stroke='#F47230' stroke-opacity='1' stroke-width='1.92' stroke-linejoin='round' stroke-linecap='butt'/>\n   <circle cx='156.72' cy='63.7' r='2.39pt' fill='#F47230' fill-opacity='1' stroke='#F47230' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round'/>\n   <line x1='215.04' y1='63.7' x2='228.87' y2='63.7' stroke='#00B894' stroke-opacity='1' stroke-width='1.92' stroke-linejoin='round' stroke-linecap='butt'/>\n   <circle cx='221.96' cy='63.7' r='2.39pt' fill='#00B894' fill-opacity='1' stroke='#00B894' stroke-opacity='1' stroke-width='0.84' stroke-linejoin='round' stroke-linecap='round'/>\n   <text x='85.74' y='67.65' font-size='8.29pt' font-family='Arial' fill='#191919' fill-opacity='1'>Occupation<\/text>\n   <text x='171.84' y='67.65' font-size='8.29pt' font-family='Arial' fill='#191919' fill-opacity='1'>Region<\/text>\n   <text x='237.07' y='67.65' font-size='8.29pt' font-family='Arial' fill='#191919' fill-opacity='1'>Labour market check<\/text>\n   <text x='7.97' y='34.17' font-size='8.78pt' font-family='Arial' fill='#666666' fill-opacity='1'>Region counts 'Unknown' as not recorded.<\/text>\n   <text x='7.97' y='18.67' font-size='11.21pt' font-weight='bold' font-family='Arial' fill='#191919' fill-opacity='1'>Share of work visa decisions with the field not recorded<\/text>\n   <text x='7.97' y='292.46' font-size='7.02pt' font-family='Arial' fill='#666666' fill-opacity='1'>Source: MBIE / Immigration New Zealand, work visa decisions by occupation (W3). Counts randomly rounded to base 3.<\/text>\n  <\/g>\n <\/g>\n<\/svg>","js":null,"uid":"svg_6782869d78f017cb","ratio":1.904761904761905,"settings":{"tooltip":{"css":".tooltip_SVGID_ { background:#ffffff;color:#191919;border:1px solid #d0d0d0;border-radius:6px;padding:6px 9px;font-family:Arial,sans-serif;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12); ; position:absolute;pointer-events:none;z-index:999;}","placement":"doc","opacity":1,"offx":10,"offy":0,"use_cursor_pos":true,"use_fill":false,"use_stroke":false,"delay_over":200,"delay_out":500},"hover":{"css":".hover_data_SVGID_ { opacity:1; }","reactive":false,"nearest_distance":null},"hover_inv":{"css":".hover_inv_SVGID_ { opacity:0.35; }"},"hover_key":{"css":".hover_key_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_key_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_key_SVGID_ { fill:orange;stroke:black; }\nline.hover_key_SVGID_, polyline.hover_key_SVGID_ { fill:none;stroke:orange; }\nrect.hover_key_SVGID_, polygon.hover_key_SVGID_, path.hover_key_SVGID_ { fill:orange;stroke:none; }\nimage.hover_key_SVGID_ { stroke:orange; }","reactive":true},"hover_theme":{"css":".hover_theme_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_theme_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_theme_SVGID_ { fill:orange;stroke:black; }\nline.hover_theme_SVGID_, polyline.hover_theme_SVGID_ { fill:none;stroke:orange; }\nrect.hover_theme_SVGID_, polygon.hover_theme_SVGID_, path.hover_theme_SVGID_ { fill:orange;stroke:none; }\nimage.hover_theme_SVGID_ { stroke:orange; }","reactive":true},"select":{"css":".select_data_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_data_SVGID_ { stroke:none;fill:red; }\ncircle.select_data_SVGID_ { fill:red;stroke:black; }\nline.select_data_SVGID_, polyline.select_data_SVGID_ { fill:none;stroke:red; }\nrect.select_data_SVGID_, polygon.select_data_SVGID_, path.select_data_SVGID_ { fill:red;stroke:none; }\nimage.select_data_SVGID_ { stroke:red; }","type":"multiple","only_shiny":true,"selected":[]},"select_inv":{"css":""},"select_key":{"css":".select_key_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_key_SVGID_ { stroke:none;fill:red; }\ncircle.select_key_SVGID_ { fill:red;stroke:black; }\nline.select_key_SVGID_, polyline.select_key_SVGID_ { fill:none;stroke:red; }\nrect.select_key_SVGID_, polygon.select_key_SVGID_, path.select_key_SVGID_ { fill:red;stroke:none; }\nimage.select_key_SVGID_ { stroke:red; }","type":"single","only_shiny":true,"selected":[]},"select_theme":{"css":".select_theme_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_theme_SVGID_ { stroke:none;fill:red; }\ncircle.select_theme_SVGID_ { fill:red;stroke:black; }\nline.select_theme_SVGID_, polyline.select_theme_SVGID_ { fill:none;stroke:red; }\nrect.select_theme_SVGID_, polygon.select_theme_SVGID_, path.select_theme_SVGID_ { fill:red;stroke:none; }\nimage.select_theme_SVGID_ { stroke:red; }","type":"single","only_shiny":true,"selected":[]},"zoom":{"min":1,"max":1,"duration":300,"default_on":false},"toolbar":{"position":"topright","pngname":"diagram","tooltips":null,"fixed":false,"hidden":["lasso_select","lasso_deselect","zoom_onoff","zoom_rect","zoom_reset","selection"],"delay_over":200,"delay_out":500},"sizing":{"rescale":true,"width":1}}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="these-are-decisions-not-people-in-the-country" class="level3">
+<h3 class="anchored" data-anchor-id="these-are-decisions-not-people-in-the-country">3. These are decisions, not people in the country</h3>
+<p>A decision is counted in the year it was made. One person can have more than one decision in a year, for example a decline followed by an approval. These counts are not arrivals or stock estimates, and they cannot be compared directly with population or labour force figures.</p>
+</section>
+</section>
+<section id="how-each-chart-was-built" class="level2">
+<h2 class="anchored" data-anchor-id="how-each-chart-was-built">How each chart was built</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Chart</th>
+<th>Source file</th>
+<th>Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decisions, decline rate</td>
+<td>W3 … Skill Level and Occupation</td>
+<td>all decisions</td>
+</tr>
+<tr class="even">
+<td>Skill mix, occupations</td>
+<td>W3 … Skill Level and Occupation</td>
+<td>approved, occupation recorded</td>
+</tr>
+<tr class="odd">
+<td>Nationality, world region</td>
+<td>W3 … Skill Level and Occupation, plus the reference file</td>
+<td>all decisions</td>
+</tr>
+<tr class="even">
+<td>Job offer</td>
+<td>W3 … Region and Received Job Offer</td>
+<td>all decisions</td>
+</tr>
+<tr class="odd">
+<td>Region</td>
+<td>W3 … Occupation and Nationality and Region</td>
+<td>region known</td>
+</tr>
+<tr class="even">
+<td>Labour market check</td>
+<td>W3 … Nationality and Labour Market Check</td>
+<td>check recorded</td>
+</tr>
+<tr class="odd">
+<td>Work vs residence</td>
+<td>W3 Skill Level file and R4 Major / Submajor Group file</td>
+<td>full years 2017–2025</td>
+</tr>
+</tbody>
+</table>
+<p>The decline rate is declined ÷ (approved + declined). Shares use the denominator named in each chart’s subtitle. Dates for the border closure, the AEWV and the April 2024 rule changes are <strong>external context added for the reader</strong>. The data does not test them as causes.</p>
+</section>
+<section id="reproduce-it" class="level2">
+<h2 class="anchored" data-anchor-id="reproduce-it">Reproduce it</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/prep.R     <span class="co"># rebuilds data/derived/ from the raw CSVs (a few seconds)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render        <span class="co"># rebuilds the site into docs/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The R packages needed are ggplot2, ggiraph, dplyr, tidyr, readr, scales, forcats, stringr and knitr.</p>
+</section>
+<section id="download-the-chart-data" class="level2">
+<h2 class="anchored" data-anchor-id="download-the-chart-data">Download the chart data</h2>
+<ul>
+<li><a href="data/derived/completeness.csv">completeness.csv</a></li>
+<li><a href="data/derived/crossfile_totals.csv">crossfile_totals.csv</a></li>
+<li><a href="data/derived/job_offer_by_year.csv">job_offer_by_year.csv</a></li>
+<li><a href="data/derived/lmc_by_year.csv">lmc_by_year.csv</a></li>
+<li><a href="data/derived/nationality_by_year.csv">nationality_by_year.csv</a></li>
+<li><a href="data/derived/occupation_by_year.csv">occupation_by_year.csv</a></li>
+<li><a href="data/derived/region_by_year.csv">region_by_year.csv</a></li>
+<li><a href="data/derived/residence_by_year.csv">residence_by_year.csv</a></li>
+<li><a href="data/derived/skill_mix.csv">skill_mix.csv</a></li>
+<li><a href="data/derived/volume.csv">volume.csv</a></li>
+<li><a href="data/derived/world_region_by_year.csv">world_region_by_year.csv</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Data: MBIE / Immigration New Zealand. Analysis built with R, ggplot2 and Quarto.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

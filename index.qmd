@@ -1,0 +1,399 @@
+---
+title: "Hands Wanted"
+subtitle: "Ten years of New Zealand work visas, and the 2023 boom in lower-skilled jobs that didn't last"
+date: 2026-11-29
+date-format: "D MMMM YYYY"
+---
+
+```{r setup}
+source("R/theme.R")
+
+vol   <- d("volume")
+skill <- d("skill_mix")
+occ   <- d("occupation_by_year")
+nat   <- d("nationality_by_year")
+wreg  <- d("world_region_by_year")
+job   <- d("job_offer_by_year")
+reg   <- d("region_by_year")
+lmc   <- d("lmc_by_year")
+res   <- d("residence_by_year")
+comp  <- d("completeness")
+
+full <- 2017:2025
+vy <- function(y, col = "total") vol[[col]][vol$year == y]
+
+# Volume
+peak_y   <- vol |> filter(year %in% full) |> slice_max(total, n = 1)
+trough_y <- vol |> filter(year %in% full) |> slice_min(total, n = 1)
+dr_full  <- vol |> filter(year %in% full)
+dr_max   <- dr_full |> slice_max(decline_rate, n = 1)
+dr_min   <- dr_full |> slice_min(decline_rate, n = 1)
+
+# Skill mix (approved, occupation recorded)
+sk <- function(y, lv) sum(skill$share[skill$year == y & skill$skill %in% lv])
+low <- c("Skill level 4", "Skill level 5")
+
+# Occupations
+occ_w <- occ |> filter(year %in% c(2019, 2023, 2025)) |>
+  group_by(occupation, year) |> summarise(n = sum(n), .groups = "drop") |>
+  pivot_wider(names_from = year, values_from = n, values_fill = 0, names_prefix = "y") |>
+  mutate(rise = y2023 - y2019)
+bl <- occ_w |> filter(occupation == "Builder's Labourer")
+occ_tot <- occ |> group_by(year) |> summarise(n = sum(n))
+ot <- function(y) occ_tot$n[occ_tot$year == y]
+rise_total <- ot(2023) - ot(2019)
+top12 <- occ_w |> slice_max(rise, n = 12)
+
+# Nationality
+ns <- function(nm, y) nat$share[nat$nationality == nm & nat$year == y]
+nn <- function(nm, y) nat$n[nat$nationality == nm & nat$year == y]
+wr_share <- wreg |> group_by(year) |> mutate(share = total / sum(total)) |> ungroup()
+pac <- function(y) wr_share$share[wr_share$world_region == "Pacific Islands" & wr_share$year == y]
+wdr <- function(r, y) wreg$decline_rate[wreg$world_region == r & wreg$year == y]
+
+# Job offer
+jo <- function(y) job$share[job$job_offer == "Job Offer" & job$year == y]
+
+# Region (known regions only)
+reg_k <- reg |> filter(region != "Unknown") |> group_by(year) |>
+  mutate(share = n / sum(n)) |> ungroup()
+rs <- function(r, y) reg_k$share[reg_k$region == r & reg_k$year == y]
+known_share <- 1 - sum(reg$n[reg$region == "Unknown"]) / sum(reg$n)
+
+# Labour market check
+lm <- function(cat, y) sum(lmc$n[lmc$lmc %in% cat & lmc$year == y])
+emp <- "Case made by employer"
+
+# Occupation completeness
+occ_nr <- comp |> filter(field == "Occupation", year %in% full)
+
+# Residence
+ry <- function(y) res$total[res$year == y]
+
+tt <- function(x) gsub("'", "’", x)   # safe apostrophes in tooltips
+```
+
+::: {.lede}
+Every year, Immigration New Zealand decides on around two hundred thousand work visas. Read by occupation, those decisions show a country that closed its border, reopened it, and then, for one year, let in a wave of builder's labourers, fast-food cooks and cleaners, before shutting that door again.
+:::
+
+::: {.stat-row}
+::: {.stat}
+<div class="num">`r n0(vy(2019))`</div>
+<div class="lab">work visa decisions in 2019, the pre-COVID peak</div>
+:::
+::: {.stat}
+<div class="num">`r n0(vy(2021))`</div>
+<div class="lab">in 2021, with the border closed</div>
+:::
+::: {.stat}
+<div class="num">`r n0(bl$y2023)`</div>
+<div class="lab">builder's labourers approved in 2023, up from `r n0(bl$y2019)` in 2019</div>
+:::
+::: {.stat}
+<div class="num">`r n0(bl$y2025)`</div>
+<div class="lab">builder's labourers approved in 2025</div>
+:::
+:::
+
+## 1. A decade of work visas in one chart
+
+Work visa decisions peaked at `r n0(peak_y$total)` in `r peak_y$year`. When the border closed in March 2020, they fell to `r n0(vy(2020))` that year and bottomed out at `r n0(trough_y$total)` in `r trough_y$year`. Volumes recovered to `r n0(vy(2023))` in 2023 and settled at about `r n0(round(vy(2025), -3))` in 2025. The first nine months of 2026 already account for `r n0(vy(2026))`.
+
+```{r c1-volume}
+v <- vol |>
+  mutate(year_label = fct_inorder(year_label),
+         kind = if_else(partial, "Part year", "Full year"),
+         tip = tt(sprintf("<b>%s</b><br>Decisions: %s<br>Approved: %s<br>Declined: %s (%s)",
+                          year_label, n0(total), n0(Approved), n0(Declined), p1(decline_rate))),
+         lab = if_else(year %in% c(2019, 2021, 2023, 2025), n0(total), NA_character_))
+
+p <- ggplot(v, aes(year_label, total)) +
+  geom_col_interactive(aes(fill = kind, tooltip = tip, data_id = year),
+                       width = 0.72, colour = surface, linewidth = 0.6) +
+  geom_text(aes(label = lab), vjust = -0.5, size = 3.6, colour = ink, family = font_family) +
+  annotate("text", x = 5, y = 285000, label = "Border closes\nMarch 2020",
+           size = 3.2, colour = ink_2, family = font_family, lineheight = 0.95) +
+  annotate("text", x = 7, y = 285000, label = "Reopens in\nstages, 2022",
+           size = 3.2, colour = ink_2, family = font_family, lineheight = 0.95) +
+  scale_fill_manual(values = c("Full year" = cat_cols[1], "Part year" = partial_col)) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.04)),
+                     limits = c(0, 305000)) +
+  labs(x = NULL, y = "Work visa decisions",
+       title = "Work visa decisions by calendar year",
+       subtitle = "Approved and declined decisions combined. 2016 and 2026 are part-years.",
+       caption = paste0(src_caption, "\nBorder dates are external context.")) +
+  theme(axis.text.x = element_text(size = rel(0.78)))
+girafe_story(p)
+```
+
+Nearly all of these applications succeed. The decline rate peaked at `r p1(dr_max$decline_rate)` in `r dr_max$year`, fell to a low of `r p1(dr_min$decline_rate)` in `r dr_min$year`, and rose again to `r p1(vy(2024, "decline_rate"))` in 2024.
+
+```{r c2-decline}
+p <- vol |>
+  mutate(tip = tt(sprintf("<b>%s</b><br>Decline rate: %s<br>Declined: %s of %s",
+                          year_label, p1(decline_rate), n0(Declined), n0(total)))) |>
+  ggplot(aes(year, decline_rate)) +
+  geom_line(colour = cat_cols[1], linewidth = 0.9) +
+  geom_point_interactive(aes(tooltip = tip, data_id = year, shape = partial),
+                         colour = cat_cols[1], fill = surface, size = 3, stroke = 1.2) +
+  scale_shape_manual(values = c(`FALSE` = 19, `TRUE` = 21),
+                     labels = c("Full year", "Part year")) +
+  scale_x_continuous(breaks = 2016:2026) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0, NA),
+                     expand = expansion(mult = c(0, 0.1))) +
+  labs(x = NULL, y = "Share declined",
+       title = "Share of work visa decisions that were declined",
+       subtitle = "Declined ÷ all decisions. Hollow points are part-years.",
+       caption = src_caption)
+girafe_story(p, height = 3.8)
+```
+
+## 2. The 2023 surge was built on lower-skilled jobs
+
+Most work visa records do not name an occupation. Open work visas, such as working holiday, partner and post-study visas, are not tied to a job, so occupation is "not recorded" for between `r p0(min(occ_nr$share_missing))` and `r p0(max(occ_nr$share_missing))` of decisions each year. The rest of this story is about the employer-linked visas that *do* name a job. The [data notes](methods.qmd) explain the gap.
+
+The Australian and New Zealand Standard Classification of Occupations (ANZSCO) gives every job a skill level from 1 (degree-level, such as engineers and nurses) to 5 (entry-level, such as labourers and kitchenhands). In 2019, levels 4 and 5 made up `r p0(sk(2019, low))` of approved, occupation-named work visas. In 2023 they made up `r p0(sk(2023, low))`, and skill level 5 alone grew from `r p0(sk(2019, "Skill level 5"))` to `r p0(sk(2023, "Skill level 5"))`. By 2025, level 4 and 5 roles were back to `r p0(sk(2025, low))`.
+
+```{r c3-skill}
+s <- skill |>
+  mutate(year_label = fct_inorder(year_label),
+         skill = factor(skill, levels = names(skill_cols)),
+         tip = tt(sprintf("<b>%s · %s</b><br>%s of approved, occupation-named<br>%s people",
+                          year_label, skill, p1(share), n0(n)))) |>
+  arrange(year, desc(skill)) |>
+  group_by(year) |> mutate(mid = cumsum(share) - share / 2) |> ungroup() |>
+  mutate(lab = if_else(skill == "Skill level 5" & year %in% c(2019, 2023, 2025), p0(share), NA))
+
+p <- ggplot(s, aes(year_label, share, fill = skill)) +
+  geom_col_interactive(aes(tooltip = tip, data_id = paste(year, skill)),
+                       width = 0.75, colour = surface, linewidth = 0.6) +
+  geom_text(aes(y = mid, label = lab), colour = ink, size = 3.5, fontface = "bold",
+            family = font_family) +
+  scale_fill_manual(values = skill_cols, labels = c("1 (highest)", "2", "3", "4", "5 (entry)")) +
+  scale_y_continuous(labels = label_percent(), expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 1, title = "ANZSCO skill level", title.position = "left")) +
+  labs(x = NULL, y = "Share of approved decisions",
+       title = "Skill level of approved work visas that name an occupation",
+       subtitle = "Labels show the skill level 5 (entry-level) share in 2019, 2023 and 2025.",
+       caption = src_caption) +
+  theme(axis.text.x = element_text(size = rel(0.78)),
+        legend.title = element_text(colour = ink_2, size = rel(0.8)))
+girafe_story(p, height = 5.2)
+```
+
+::: {.takeaway}
+In 2023, `r p0(sk(2023, "Skill level 5"))` of approved, occupation-named work visas went to entry-level (skill level 5) jobs, `r round(sk(2023, "Skill level 5") / sk(2019, "Skill level 5"), 1)` times the 2019 share.
+:::
+
+## 3. Builder's labourers: from `r n0(bl$y2019)` to `r n0(bl$y2023)` and back to `r n0(bl$y2025)`
+
+Approved, occupation-named work visas rose by `r n0(rise_total)` between 2019 and 2023. Builder's labourers alone added `r n0(bl$rise)`, or `r p0(bl$rise / rise_total)` of that net rise. The twelve occupations below grew the most, and all twelve shrank again by 2025. Truck drivers, fast-food cooks, kitchenhands, delivery drivers and commercial cleaners all rose and fell together.
+
+```{r c4-occupations}
+o <- top12 |>
+  mutate(occupation = fct_reorder(occupation, y2023)) |>
+  pivot_longer(c(y2019, y2023, y2025), names_to = "yr", values_to = "n") |>
+  mutate(yr = sub("y", "", yr),
+         tip = tt(sprintf("<b>%s</b><br>%s: %s approved", occupation, yr, n0(n))))
+rng <- o |> group_by(occupation) |> summarise(lo = min(n), hi = max(n))
+lab_row <- o |> filter(occupation == "Builder's Labourer")
+
+p <- ggplot(o, aes(n, occupation)) +
+  geom_segment(data = rng, aes(x = lo, xend = hi, y = occupation, yend = occupation),
+               inherit.aes = FALSE, colour = muted, linewidth = 1.6) +
+  geom_point_interactive(aes(colour = yr, tooltip = tip, data_id = tt(paste(occupation, yr))),
+                         size = 3.6) +
+  scale_colour_manual(values = year_cols) +
+  scale_x_continuous(labels = label_comma(), limits = c(0, 10500),
+                     expand = expansion(mult = c(0.02, 0.03))) +
+  labs(x = "Approved work visas", y = NULL,
+       title = "The twelve occupations that grew most between 2019 and 2023",
+       subtitle = "Approved work visas in 2019, 2023 and 2025, ordered by their 2023 count.",
+       caption = src_caption) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(colour = grid_col, linewidth = 0.4))
+girafe_story(p, height = 5.6)
+```
+
+This data cannot say *why* the surge happened, but the timing fits two known changes. The Accredited Employer Work Visa (AEWV) replaced the Essential Skills visa in mid-2022, and it allowed accredited employers to hire for lower-skilled roles once they passed a job check. In April 2024, the government tightened AEWV rules for lower-skilled roles. Demand also changed, especially in construction, and the counts alone cannot separate policy from the labour market. One nursing detail stands out: registered nurse (medical) approvals were `r n0(occ_w$y2023[occ_w$occupation == "Registered Nurse (Medical)"])` in 2023 and `r n0(occ_w$y2025[occ_w$occupation == "Registered Nurse (Medical)"])` in 2025. Some of that fall may reflect nurses moving to other visa pathways rather than fewer nurses arriving.
+
+## 4. Who comes: India leads, and the mix keeps shifting
+
+India has been the largest nationality in every year shown. Its share of decisions was `r p1(ns("India", 2019))` in 2019 and peaked at `r p1(ns("India", 2021))` in 2021, while the border was closed and the system mostly processed people already in New Zealand. The United Kingdom's share fell by close to half, from `r p1(ns("United Kingdom", 2017))` in 2017 to `r p1(ns("United Kingdom", 2025))` in 2025.
+
+```{r c5-nationality}
+top5 <- nat |> filter(year %in% full) |> group_by(nationality) |>
+  summarise(n = sum(n)) |> slice_max(n, n = 5) |> pull(nationality)
+nt <- nat |> filter(nationality %in% top5) |>
+  mutate(nationality = factor(nationality, levels = top5),
+         tip = tt(sprintf("<b>%s · %s</b><br>%s of decisions (%s people)",
+                          nationality, year_label, p1(share), n0(n))))
+ends <- nt |> filter(year == 2026)
+
+p <- ggplot(nt, aes(year, share, colour = nationality)) +
+  geom_line(linewidth = 0.9) +
+  geom_point_interactive(aes(tooltip = tip, data_id = paste(nationality, year)),
+                         size = 2.6) +
+  geom_text(data = ends, aes(label = nationality), hjust = 0, nudge_x = 0.25,
+            size = 3.4, colour = ink, family = font_family, show.legend = FALSE) +
+  scale_colour_manual(values = setNames(cat_cols, top5)) +
+  scale_x_continuous(breaks = 2016:2026, expand = expansion(add = c(0.3, 2))) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0, NA)) +
+  labs(x = NULL, y = "Share of all work visa decisions",
+       title = "The five largest nationalities, share of work visa decisions",
+       subtitle = "Top five by total decisions 2017–2025. 2016 and 2026 are part-years.",
+       caption = src_caption)
+girafe_story(p, height = 4.8)
+```
+
+The pandemic years also show the Pacific. In 2021, Vanuatu (`r n0(nn("Vanuatu", 2021))` decisions) and Samoa (`r n0(nn("Samoa", 2021))`) entered the top six nationalities, and Pacific Islands nationalities made up `r p1(pac(2021))` of all work visa decisions, up from `r p1(pac(2019))` in 2019. That pattern is consistent with seasonal horticulture and viticulture workers continuing to arrive under border exceptions when most other travel had stopped.
+
+Decline rates differ by world region, but they moved in the same direction. Every region shown below had a lower decline rate in 2025 than in 2019. The Middle East & North Africa, for example, fell from `r p1(wdr("Middle East & North Africa", 2019))` to `r p1(wdr("Middle East & North Africa", 2025))`. In between, 2024 was a harder year: Southern & Central Asia reached `r p1(wdr("Southern & Central Asia", 2024))` declined, up from `r p1(wdr("Southern & Central Asia", 2023))` in 2023.
+
+```{r c6-decline-region}
+keep <- wreg |> filter(year %in% c(2019, 2023, 2025)) |>
+  group_by(world_region) |> filter(min(total) >= 1000) |> ungroup() |>
+  filter(!world_region %in% c("Other / Unknown", "Australia"))
+dr <- keep |>
+  mutate(yr = as.character(year),
+         world_region = fct_reorder(world_region, if_else(year == 2025, decline_rate, NA_real_),
+                                    .fun = function(x) max(x, na.rm = TRUE)),
+         tip = tt(sprintf("<b>%s · %s</b><br>Declined: %s<br>%s of %s decisions",
+                          world_region, yr, p1(decline_rate), n0(Declined), n0(total))))
+rng <- dr |> group_by(world_region) |> summarise(lo = min(decline_rate), hi = max(decline_rate))
+
+p <- ggplot(dr, aes(decline_rate, world_region)) +
+  geom_segment(data = rng, aes(x = lo, xend = hi, y = world_region, yend = world_region),
+               inherit.aes = FALSE, colour = muted, linewidth = 1.6) +
+  geom_point_interactive(aes(colour = yr, tooltip = tip, data_id = paste(world_region, yr)),
+                         size = 3.6) +
+  scale_colour_manual(values = year_cols) +
+  scale_x_continuous(labels = label_percent(accuracy = 1), limits = c(0, NA)) +
+  labs(x = "Share of decisions declined", y = NULL,
+       title = "Work visa decline rate by applicant's world region",
+       subtitle = "2019, 2023 and 2025. Regions with fewer than 1,000 decisions in any of those years are left out.",
+       caption = src_caption) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(colour = grid_col, linewidth = 0.4))
+girafe_story(p, height = 4.6)
+```
+
+## 5. Who already had a job
+
+A visa decision can involve a job offer or not. With the border closed in 2021, `r p0(jo(2021))` of decisions involved a job offer, up from `r p0(jo(2019))` in 2019. When the border reopened in 2022, working holidaymakers and other open-visa arrivals returned, and the share dropped to `r p0(jo(2022))`. It was `r p0(jo(2025))` in 2025.
+
+```{r c7-job}
+j <- job |> filter(job_offer == "Job Offer") |>
+  mutate(tip = tt(sprintf("<b>%s</b><br>With a job offer: %s<br>%s people", year_label, p1(share), n0(n))),
+         lab = if_else(year %in% c(2019, 2021, 2022, 2025), p0(share), NA),
+         vj  = if_else(year == 2022, 2.1, -1.1))
+p <- ggplot(j, aes(year, share)) +
+  geom_line(colour = cat_cols[1], linewidth = 0.9) +
+  geom_point_interactive(aes(tooltip = tip, data_id = year, shape = partial),
+                         colour = cat_cols[1], fill = surface, size = 3, stroke = 1.2) +
+  geom_text(aes(label = lab, vjust = vj), size = 3.5, colour = ink, family = font_family) +
+  scale_shape_manual(values = c(`FALSE` = 19, `TRUE` = 21), guide = "none") +
+  scale_x_continuous(breaks = 2016:2026) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0, 1)) +
+  labs(x = NULL, y = "Share with a job offer",
+       title = "Share of work visa decisions that involved a job offer",
+       subtitle = "Hollow points are part-years.",
+       caption = src_caption)
+girafe_story(p, height = 3.8)
+```
+
+## 6. Where they work: Auckland's pull peaked with the surge
+
+Region is known for only `r p0(known_share)` of decisions, mostly the employer-linked ones. Among those, Auckland's share rose from `r p1(rs("Auckland", 2019))` in 2019 to `r p1(rs("Auckland", 2023))` in 2023, then fell back to `r p1(rs("Auckland", 2025))` in 2025. The lower-skilled surge was concentrated in the biggest city. Canterbury (`r p1(rs("Canterbury", 2019))` → `r p1(rs("Canterbury", 2023))` → `r p1(rs("Canterbury", 2025))`) and Otago (`r p1(rs("Otago", 2019))` → `r p1(rs("Otago", 2023))` → `r p1(rs("Otago", 2025))`) lost share in 2023 and have won part of it back.
+
+```{r c8-region}
+r3 <- reg_k |> filter(year %in% c(2019, 2023, 2025)) |>
+  mutate(yr = as.character(year),
+         region = fct_reorder(region, if_else(year == 2025, share, NA_real_),
+                              .fun = function(x) max(x, na.rm = TRUE)),
+         tip = tt(sprintf("<b>%s · %s</b><br>%s of decisions with a known region<br>%s people",
+                          region, yr, p1(share), n0(n))))
+rng <- r3 |> group_by(region) |> summarise(lo = min(share), hi = max(share))
+p <- ggplot(r3, aes(share, region)) +
+  geom_segment(data = rng, aes(x = lo, xend = hi, y = region, yend = region),
+               inherit.aes = FALSE, colour = muted, linewidth = 1.6) +
+  geom_point_interactive(aes(colour = yr, tooltip = tip, data_id = paste(region, yr)), size = 3.4) +
+  scale_colour_manual(values = year_cols) +
+  scale_x_continuous(labels = label_percent(accuracy = 1), limits = c(0, NA)) +
+  labs(x = "Share of work visa decisions with a known region", y = NULL,
+       title = "Where work visa holders were headed, by region",
+       subtitle = "Decisions with region 'Unknown' are excluded.",
+       caption = src_caption) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.major.x = element_line(colour = grid_col, linewidth = 0.4))
+girafe_story(p, height = 5.4)
+```
+
+## 7. When the rules change, the data changes too
+
+Before 2022, decisions on the main employer-sponsored visa (Essential Skills) recorded how the employer showed that no suitable New Zealander was available. The employer either made a case or the job was on a skill shortage list. In 2019, employers made a case in `r n0(lm(emp, 2019))` decisions. In 2023 the figure was `r n0(lm(emp, 2023))`. That collapse is not evidence of a fall in hiring, because `r n0(job$n[job$job_offer == "Job Offer" & job$year == 2023])` decisions involved a job offer that same year. Under the AEWV, the labour market test moved into the employer's job check, which this field does not appear to capture. Treating this field as a measure of demand would be badly wrong.
+
+```{r c9-lmc}
+grp <- function(x) case_when(
+  x == "Case made by employer" ~ "Case made by employer",
+  str_detect(x, "Skill Shortage List") ~ "Skill shortage lists",
+  x == "Other Labour Market Tests" ~ "Other labour market tests",
+  TRUE ~ "Canterbury hub or WINZ referral")
+lv <- c("Case made by employer", "Skill shortage lists", "Other labour market tests",
+        "Canterbury hub or WINZ referral")
+l <- lmc |> filter(lmc != "(not recorded)") |> mutate(g = factor(grp(lmc), levels = lv)) |>
+  group_by(year, year_label, g) |> summarise(n = sum(n), .groups = "drop") |>
+  mutate(year_label = factor(year_label, levels = unique(vol$year_label)),
+         tip = tt(sprintf("<b>%s · %s</b><br>%s decisions", year_label, g, n0(n))))
+p <- ggplot(l, aes(year_label, n, fill = g)) +
+  geom_col_interactive(aes(tooltip = tip, data_id = paste(year, g)),
+                       width = 0.72, colour = surface, linewidth = 0.6) +
+  scale_fill_manual(values = setNames(cat_cols[1:4], lv)) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.05))) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(x = NULL, y = "Work visa decisions",
+       title = "Decisions with a recorded labour market check, by type",
+       subtitle = "Decisions with no check recorded are excluded. 2016 and 2026 are part-years.",
+       caption = paste0(src_caption, "\nAEWV timing is external context.")) +
+  theme(axis.text.x = element_text(size = rel(0.78)))
+girafe_story(p, height = 4.8)
+```
+
+## 8. Work visas and residence decisions are on different scales
+
+The occupation-based residence decisions in the companion R4 files moved very differently. They fell from `r n0(ry(2017))` in 2017 to `r n0(ry(2025))` in 2025, while work visa decisions in 2025 were still at `r p0(vy(2025) / vy(2017))` of their 2017 level. The R4 files do not say which residence categories they cover, so read this as a narrowing of *this* residence pathway rather than of all residence approvals.
+
+```{r c10-index}
+ix <- bind_rows(
+  vol |> filter(year %in% full) |> transmute(year, total, series = "Work visa decisions"),
+  res |> filter(year %in% full) |> transmute(year, total, series = "Residence decisions (R4)")
+) |> group_by(series) |> mutate(index = 100 * total / total[year == 2017]) |> ungroup() |>
+  mutate(series = factor(series, levels = c("Work visa decisions", "Residence decisions (R4)")),
+         tip = tt(sprintf("<b>%s · %s</b><br>Index: %s (2017 = 100)<br>%s decisions",
+                          series, year, round(index), n0(total))))
+ends <- ix |> filter(year == 2025)
+p <- ggplot(ix, aes(year, index, colour = series)) +
+  geom_hline(yintercept = 100, colour = muted, linewidth = 0.5) +
+  geom_line(linewidth = 0.9) +
+  geom_point_interactive(aes(tooltip = tip, data_id = paste(series, year)), size = 2.8) +
+  geom_text(data = ends, aes(label = series), hjust = 0, nudge_x = 0.2, size = 3.4,
+            colour = ink, family = font_family, show.legend = FALSE) +
+  scale_colour_manual(values = setNames(cat_cols[1:2], levels(ix$series))) +
+  scale_x_continuous(breaks = full, expand = expansion(add = c(0.3, 2.6))) +
+  scale_y_continuous(limits = c(0, 115), breaks = seq(0, 100, 25)) +
+  labs(x = NULL, y = "Index, 2017 = 100",
+       title = "Work visa and residence decisions, indexed to 2017",
+       subtitle = "Full calendar years only.",
+       caption = "Source: MBIE / Immigration New Zealand, W3 work and R4 residence occupation files. Counts randomly rounded to base 3.")
+girafe_story(p, height = 4.2)
+```
+
+## What the data says, and what it doesn't
+
+- **Observed.** Work visa decisions fell `r p0(1 - trough_y$total / peak_y$total)` from the `r peak_y$year` peak to the `r trough_y$year` low, recovered in 2023 and have eased since. In every year, fewer than one in ten decisions was a decline.
+- **Observed.** In 2023, approved employer-linked visas shifted sharply towards entry-level jobs, led by builder's labourers. By 2025 most of that surge had reversed.
+- **Observed.** Auckland's share peaked with the surge. India stayed the largest nationality throughout, and the UK's share fell by close to half.
+- **Not shown.** These counts are not people in the country, residents or arrivals. They are decisions, and one person can have more than one in a year. The data cannot tell policy effects apart from labour demand. Policy dates here are context, not tested causes.
+
+Read the [data notes](methods.qmd) for the rounding, the missing occupation and region fields, and how each chart was built.

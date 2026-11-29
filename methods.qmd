@@ -1,0 +1,96 @@
+---
+title: "Data & methods"
+subtitle: "What the files contain, what they leave out, and how each chart was built"
+---
+
+```{r setup}
+source("R/theme.R")
+comp   <- d("completeness")
+xcheck <- d("crossfile_totals")
+full   <- 2017:2025
+```
+
+## The source files
+
+The story uses the occupation series that Immigration New Zealand (part of the Ministry of Business, Innovation and Employment, MBIE) publishes:
+
+- **W3: work visa decisions by occupation.** Six files cover the same decisions, each cut a different way: by nationality and ANZSCO code, by occupation group, by skill level, by labour market check, by region, and by job offer.
+- **R4: residence decisions by occupation.** Five files cut the same way.
+- **Reference_Nationality_World_Region.csv** maps each nationality to a world region. Every nationality in the files is mapped.
+
+Each row is a count of people for a calendar year, a decision type (approved or declined) and the file's other dimensions. The raw files are in `data/`, and the small tables behind every chart are in `data/derived/`. Download links are at the end of this page.
+
+## Three things to know before reading any number
+
+### 1. Counts are randomly rounded to base 3
+
+Every count is a multiple of 3, a standard confidentiality treatment. Because each file is rounded independently, yearly totals differ slightly between files. Each chart therefore uses a single file, and the files never disagree by more than `r p1(max((xcheck |> group_by(year) |> summarise(g = (max(n) - min(n)) / max(n)))$g))` on any year's total.
+
+```{r crossfile}
+xt <- xcheck |>
+  mutate(file = str_remove(str_remove(file, "^W3_Work_Occupations_by_Decision_Type_and_"), "\\.csv$") |>
+           str_replace_all("_", " ") |> str_trim()) |>
+  pivot_wider(names_from = year, values_from = n)
+knitr::kable(xt, format.args = list(big.mark = ","),
+             caption = "Total work visa decisions per year in each W3 file (2016 and 2026 are part-years)")
+```
+
+### 2. Most work visa records do not name an occupation, region or labour market check
+
+Open work visas, such as working holiday, partner and post-study visas, are not tied to a job, so these fields are blank for most decisions. The occupation, skill-level and region charts in the story describe **employer-linked visas only**. The labour market check field also stops being filled in when the Accredited Employer Work Visa (AEWV) arrives in 2022.
+
+```{r c11-completeness}
+cp <- comp |>
+  mutate(field = factor(field, levels = c("Occupation", "Region", "Labour market check")),
+         tip = gsub("'", "’", sprintf("<b>%s · %s</b><br>%s not recorded<br>%s of %s decisions",
+                          field, year_label, p1(share_missing), n0(missing), n0(total))))
+ends <- cp |> filter(year == 2026) |>
+  mutate(share_missing = share_missing + case_when(field == "Region" ~ 0.035, field == "Occupation" ~ -0.035, TRUE ~ 0))
+p <- ggplot(cp, aes(year, share_missing, colour = field)) +
+  geom_line(linewidth = 0.9) +
+  geom_point_interactive(aes(tooltip = tip, data_id = paste(field, year)), size = 2.6) +
+  geom_text(data = ends, aes(label = field), hjust = 0, nudge_x = 0.25, size = 3.4,
+            colour = ink, family = font_family, show.legend = FALSE) +
+  scale_colour_manual(values = setNames(cat_cols[1:3], levels(cp$field))) +
+  scale_x_continuous(breaks = 2016:2026, expand = expansion(add = c(0.3, 2.6))) +
+  scale_y_continuous(labels = label_percent(accuracy = 1), limits = c(0, 1)) +
+  labs(x = NULL, y = "Share of decisions",
+       title = "Share of work visa decisions with the field not recorded",
+       subtitle = "Region counts 'Unknown' as not recorded.",
+       caption = src_caption)
+girafe_story(p, height = 4.2)
+```
+
+### 3. These are decisions, not people in the country
+
+A decision is counted in the year it was made. One person can have more than one decision in a year, for example a decline followed by an approval. These counts are not arrivals or stock estimates, and they cannot be compared directly with population or labour force figures.
+
+## How each chart was built
+
+| Chart | Source file | Filter |
+|---|---|---|
+| Decisions, decline rate | W3 … Skill Level and Occupation | all decisions |
+| Skill mix, occupations | W3 … Skill Level and Occupation | approved, occupation recorded |
+| Nationality, world region | W3 … Skill Level and Occupation, plus the reference file | all decisions |
+| Job offer | W3 … Region and Received Job Offer | all decisions |
+| Region | W3 … Occupation and Nationality and Region | region known |
+| Labour market check | W3 … Nationality and Labour Market Check | check recorded |
+| Work vs residence | W3 Skill Level file and R4 Major / Submajor Group file | full years 2017–2025 |
+
+The decline rate is declined ÷ (approved + declined). Shares use the denominator named in each chart's subtitle. Dates for the border closure, the AEWV and the April 2024 rule changes are **external context added for the reader**. The data does not test them as causes.
+
+## Reproduce it
+
+```bash
+Rscript R/prep.R     # rebuilds data/derived/ from the raw CSVs (a few seconds)
+quarto render        # rebuilds the site into docs/
+```
+
+The R packages needed are ggplot2, ggiraph, dplyr, tidyr, readr, scales, forcats, stringr and knitr.
+
+## Download the chart data
+
+```{r downloads, results='asis'}
+fs <- list.files("data/derived", pattern = "\\.csv$")
+cat(paste0("- [", fs, "](data/derived/", fs, ")"), sep = "\n")
+```
