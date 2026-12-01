@@ -23,6 +23,7 @@ website:
 
 format:
   html:
+    embed-resources: true   # each page is one self-contained file, safe to email
     theme: [cosmo, styles.scss]
     toc: true
     toc-location: right
